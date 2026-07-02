@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Votação de Imagens</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:30px;
+}
+
+h1{
+    color:white;
+    margin-bottom:25px;
+    text-shadow:2px 2px 5px black;
+}
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:25px;
+    justify-items:center;
+    margin-bottom:30px;
+}
+
+.imagem{
+    width:350px;
+    height:230px;
+    object-fit:cover;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.4s;
+    border:4px solid transparent;
+}
+
+.imagem:hover{
+    transform:scale(1.05);
+}
+
+.selecionada{
+    border:3px solid gold;
+    box-shadow:0 0 25px gold;
+    transform:scale(1.08);
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#ff9800;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff6f00;
+}
+
+#resultado{
+    margin-top:25px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+</style>
+
+</head>
+<body>
+
+<h1>Ouve a leitura do/da teu/tua colega com atenção e escolhe o cartão que melhor traduz a leitura do/da teu/tua colega.</h1>
+
+<div class="galeria">
+
+<img src="cartao1.png" class="imagem" data-id="0">
+<img src="cartao2.png" class="imagem" data-id="1">
+<img src="cartao3.png" class="imagem" data-id="2">
+<img src="cartao4.png" class="imagem" data-id="3">
+<img src="cartao5.png" class="imagem" data-id="4">
+<img src="cartao6.png" class="imagem" data-id="5">
+<img src="cartao7.png" class="imagem" data-id="6">
+<img src="cartao8.png" class="imagem" data-id="7">
+<img src="cartao9.png" class="imagem" data-id="8">
+<img src="cartao10.png" class="imagem" data-id="9">
+
+</div>
+
+<button onclick="mostrarVencedora()">Mostrar Resultado</button>
+
+<div id="resultado"></div>
+
+<script>
+
+const imagens = document.querySelectorAll(".imagem");
+
+let votos = [];
+
+for(let i=0;i<imagens.length;i++){
+    votos.push({
+        A:0,
+        B:0
+    });
+}
+
+imagens.forEach(imagem=>{
+
+    imagem.addEventListener("click",()=>{
+
+        imagem.classList.add("selecionada");
+
+        setTimeout(()=>{
+            imagem.classList.remove("selecionada");
+        },500);
+
+        let id = Number(imagem.dataset.id);
+
+        let escolha = prompt("Escolhe a parte da imagem:\n\nA ou B");
+
+        if(escolha==null) return;
+
+        escolha = escolha.toUpperCase();
+
+        if(escolha=="A"){
+            votos[id].A++;
+            alert("Voto registado na Parte A!");
+        }
+        else if(escolha=="B"){
+            votos[id].B++;
+            alert("Voto registado na Parte B!");
+        }
+        else{
+            alert("Escolha inválida!");
+        }
+
+    });
+
+});
+
+function mostrarVencedora(){
+
+    let maior=0;
+    let imagemVencedora=0;
+    let parte="";
+
+    for(let i=0;i<votos.length;i++){
+
+        if(votos[i].A>maior){
+            maior=votos[i].A;
+            imagemVencedora=i;
+            parte="A";
+        }
+
+        if(votos[i].B>maior){
+            maior=votos[i].B;
+            imagemVencedora=i;
+            parte="B";
+        }
+
+    }
+
+    document.getElementById("resultado").innerHTML=`
+    <h2>🏆 Resultado Final</h2>
+
+    <p><b>Imagem:</b> ${imagemVencedora+1}</p>
+
+    <p><b>Parte vencedora:</b> ${parte}</p>
+
+    <hr><br>
+
+    <p>🅰️ Parte A: ${votos[imagemVencedora].A} voto(s)</p>
+
+    <p>🅱️ Parte B: ${votos[imagemVencedora].B} voto(s)</p>
+
+    `;
+}
+
+</script>
+
+</body>
+</html>
